@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { AppLayout } from "@/components/AppLayout";
+import { ViewErrorBoundary } from "@/components/ViewErrorBoundary";
 import { DashboardView } from "@/features/appointments/components/DashboardView";
 import { useAppointments } from "@/features/appointments/hooks/useAppointments";
 import type { Appointment } from "@/features/appointments/types/appointment";
@@ -68,29 +69,33 @@ export default function Home() {
       onNewAppointment={openNewAppointment}
     >
       {currentView === "dashboard" && (
-        <DashboardView
-          appointments={appointments}
-          services={services}
-          loading={loading}
-          error={appointmentsError ?? servicesError}
-          onRetry={retry}
-        />
+        <ViewErrorBoundary viewName="el dashboard">
+          <DashboardView
+            appointments={appointments}
+            services={services}
+            loading={loading}
+            error={appointmentsError ?? servicesError}
+            onRetry={retry}
+          />
+        </ViewErrorBoundary>
       )}
       {(currentView !== "dashboard" || appointmentModalOpen) && (
-        <AppointmentWorkspace
-          currentView={currentView}
-          appointments={appointments}
-          services={services}
-          loading={loading}
-          appointmentsError={appointmentsError}
-          servicesError={servicesError}
-          retry={retry}
-          appointmentModalOpen={appointmentModalOpen}
-          appointmentToEdit={appointmentToEdit}
-          onNewAppointment={openNewAppointment}
-          onEditAppointment={openAppointmentToEdit}
-          onCloseAppointmentModal={closeAppointmentModal}
-        />
+        <ViewErrorBoundary viewName="el espacio de citas">
+          <AppointmentWorkspace
+            currentView={currentView}
+            appointments={appointments}
+            services={services}
+            loading={loading}
+            appointmentsError={appointmentsError}
+            servicesError={servicesError}
+            retry={retry}
+            appointmentModalOpen={appointmentModalOpen}
+            appointmentToEdit={appointmentToEdit}
+            onNewAppointment={openNewAppointment}
+            onEditAppointment={openAppointmentToEdit}
+            onCloseAppointmentModal={closeAppointmentModal}
+          />
+        </ViewErrorBoundary>
       )}
     </AppLayout>
   );
