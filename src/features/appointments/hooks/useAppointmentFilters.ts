@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { APPOINTMENTS_PER_PAGE } from "@/features/appointments/constants";
 import type { Appointment } from "@/features/appointments/types/appointment";
 import { filterAppointments } from "@/features/appointments/utils/appointmentLogic";
 
@@ -11,8 +12,6 @@ export function useAppointmentFilters(appointments: Appointment[]) {
     Appointment["status"] | "all"
   >("all");
   const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 10;
-
   const filteredAppointments = useMemo(
     () =>
       filterAppointments(appointments, {
@@ -25,7 +24,7 @@ export function useAppointmentFilters(appointments: Appointment[]) {
 
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredAppointments.length / pageSize),
+    Math.ceil(filteredAppointments.length / APPOINTMENTS_PER_PAGE),
   );
   const displayedPage = Math.min(currentPage, totalPages);
 
@@ -37,8 +36,8 @@ export function useAppointmentFilters(appointments: Appointment[]) {
     totalPages,
     totalFilteredAppointments: filteredAppointments.length,
     paginatedAppointments: filteredAppointments.slice(
-      (displayedPage - 1) * pageSize,
-      displayedPage * pageSize,
+      (displayedPage - 1) * APPOINTMENTS_PER_PAGE,
+      displayedPage * APPOINTMENTS_PER_PAGE,
     ),
     updateSearchTerm: (value: string) => {
       setSearchTerm(value);

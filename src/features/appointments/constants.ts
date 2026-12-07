@@ -1,0 +1,2 @@
+export const FALLBACK_DURATION_MINUTES = 45;
+export const APPOINTMENTS_PER_PAGE = 10;
