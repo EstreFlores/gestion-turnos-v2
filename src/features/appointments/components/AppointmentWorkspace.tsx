@@ -1,6 +1,7 @@
 "use client";
 
 import { toast } from "@/components/ui/toastManager";
+import { ViewErrorBoundary } from "@/components/ViewErrorBoundary";
 import { AppointmentModal } from "@/features/appointments/components/AppointmentModal";
 import { AppointmentsView } from "@/features/appointments/components/AppointmentsView";
 import { AppointmentCalendar } from "@/features/appointments/components/AppointmentCalendar";
@@ -107,47 +108,55 @@ export function AppointmentWorkspace({
   return (
     <>
       {currentView === "appointments" && (
-        <AppointmentsView
-          appointments={appointments}
-          services={services}
-          loading={loading}
-          error={appointmentsError ?? servicesError}
-          updatingStatus={updateStatus.isPending}
-          onRetry={retry}
-          onNewAppointment={onNewAppointment}
-          onEditAppointment={onEditAppointment}
-          onStatusChange={handleStatusChange}
-        />
+        <ViewErrorBoundary viewName="Citas">
+          <AppointmentsView
+            appointments={appointments}
+            services={services}
+            loading={loading}
+            error={appointmentsError ?? servicesError}
+            updatingStatus={updateStatus.isPending}
+            onRetry={retry}
+            onNewAppointment={onNewAppointment}
+            onEditAppointment={onEditAppointment}
+            onStatusChange={handleStatusChange}
+          />
+        </ViewErrorBoundary>
       )}
       {currentView === "calendar" && (
-        <AppointmentCalendar
-          appointments={appointments}
-          services={services}
-          loading={loading}
-          error={appointmentsError ?? servicesError}
-          onRetry={retry}
-          onNewAppointment={onNewAppointment}
-          onSelectAppointment={onEditAppointment}
-        />
+        <ViewErrorBoundary viewName="el calendario">
+          <AppointmentCalendar
+            appointments={appointments}
+            services={services}
+            loading={loading}
+            error={appointmentsError ?? servicesError}
+            onRetry={retry}
+            onNewAppointment={onNewAppointment}
+            onSelectAppointment={onEditAppointment}
+          />
+        </ViewErrorBoundary>
       )}
       {currentView === "services" && (
-        <ServicesView
-          services={services}
-          loading={loading}
-          error={servicesError}
-          onRetry={retry}
-        />
+        <ViewErrorBoundary viewName="Servicios">
+          <ServicesView
+            services={services}
+            loading={loading}
+            error={servicesError}
+            onRetry={retry}
+          />
+        </ViewErrorBoundary>
       )}
       {appointmentModalOpen && (
-        <AppointmentModal
-          open={appointmentModalOpen}
-          appointment={appointmentToEdit}
-          services={services}
-          existingAppointments={appointments}
-          saving={create.isPending || update.isPending}
-          onClose={onCloseAppointmentModal}
-          onSave={handleSaveAppointment}
-        />
+        <ViewErrorBoundary viewName="el formulario de cita">
+          <AppointmentModal
+            open={appointmentModalOpen}
+            appointment={appointmentToEdit}
+            services={services}
+            existingAppointments={appointments}
+            saving={create.isPending || update.isPending}
+            onClose={onCloseAppointmentModal}
+            onSave={handleSaveAppointment}
+          />
+        </ViewErrorBoundary>
       )}
     </>
   );
