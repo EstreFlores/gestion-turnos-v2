@@ -3,6 +3,10 @@
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Badge } from "@/components/ui/badge";
+import {
+  CALENDAR_MONTH_GRID_TEMPLATE_COLUMNS,
+  CALENDAR_WEEKDAY_LABELS,
+} from "@/features/appointments/components/AppointmentCalendar/calendarConstants";
 import { toDateKey } from "@/features/appointments/components/AppointmentCalendar/calendarUtils";
 import type {
   Appointment,
@@ -36,8 +40,6 @@ const statusVariants: Record<
   cancelled: "destructive",
 };
 
-const weekdays = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
-
 export function CalendarMonthView({
   appointmentsByDate,
   statusFilter,
@@ -54,8 +56,11 @@ export function CalendarMonthView({
 
   return (
     <div className="overflow-hidden rounded-2xl border bg-popover shadow-sm">
-      <div className="grid grid-cols-7 border-b bg-muted/60">
-        {weekdays.map((weekday) => (
+      <div
+        className="grid border-b bg-muted/60"
+        style={{ gridTemplateColumns: CALENDAR_MONTH_GRID_TEMPLATE_COLUMNS }}
+      >
+        {CALENDAR_WEEKDAY_LABELS.map((weekday) => (
           <div
             key={weekday}
             className="border-r p-2 text-center text-[10px] font-bold uppercase text-muted-foreground last:border-r-0 sm:p-3 sm:text-xs"
@@ -64,7 +69,10 @@ export function CalendarMonthView({
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-7">
+      <div
+        className="grid"
+        style={{ gridTemplateColumns: CALENDAR_MONTH_GRID_TEMPLATE_COLUMNS }}
+      >
         {days.map((day) => {
           const dateKey = toDateKey(day);
           const isToday = dateKey === toDateKey(new Date());

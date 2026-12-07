@@ -3,6 +3,7 @@
 import { Clock3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { PROFESSIONALS } from "@/features/appointments/data/professionals";
+import { CALENDAR_DAY_GRID_TEMPLATE_COLUMNS } from "@/features/appointments/components/AppointmentCalendar/calendarConstants";
 import { getProfessionalId } from "@/features/appointments/components/AppointmentCalendar/calendarUtils";
 import type {
   Appointment,
@@ -46,7 +47,10 @@ export function CalendarDayView({
   return (
     <div className="overflow-x-auto rounded-2xl border bg-popover shadow-sm">
       <div className="min-w-[760px]">
-        <div className="grid grid-cols-[76px_repeat(4,minmax(0,1fr))] border-b bg-muted/60">
+        <div
+          className="grid border-b bg-muted/60"
+          style={{ gridTemplateColumns: CALENDAR_DAY_GRID_TEMPLATE_COLUMNS }}
+        >
           <div className="flex items-center justify-center gap-1 border-r p-3 text-xs font-semibold text-muted-foreground">
             <Clock3 size={14} aria-hidden="true" />
             Hora
@@ -68,7 +72,10 @@ export function CalendarDayView({
           {timeSlots.map((time) => (
             <div
               key={time}
-              className="grid min-h-24 grid-cols-[76px_repeat(4,minmax(0,1fr))] border-b last:border-b-0"
+              className="grid min-h-24 border-b last:border-b-0"
+              style={{
+                gridTemplateColumns: CALENDAR_DAY_GRID_TEMPLATE_COLUMNS,
+              }}
             >
               <div className="border-r bg-muted/20 p-3 text-center text-xs font-semibold text-muted-foreground">
                 {time}

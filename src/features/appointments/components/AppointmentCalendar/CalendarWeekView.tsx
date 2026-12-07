@@ -4,6 +4,7 @@ import { format, parseISO } from "date-fns";
 import { es } from "date-fns/locale";
 import { Clock3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { CALENDAR_WEEK_GRID_TEMPLATE_COLUMNS } from "@/features/appointments/components/AppointmentCalendar/calendarConstants";
 import {
   getProfessionalId,
   toDateKey,
@@ -56,7 +57,10 @@ export function CalendarWeekView({
   return (
     <div className="overflow-x-auto rounded-2xl border bg-popover shadow-sm">
       <div className="min-w-[980px]">
-        <div className="grid grid-cols-[68px_repeat(7,minmax(130px,1fr))] border-b bg-muted/60">
+        <div
+          className="grid border-b bg-muted/60"
+          style={{ gridTemplateColumns: CALENDAR_WEEK_GRID_TEMPLATE_COLUMNS }}
+        >
           <div className="sticky left-0 z-10 flex items-center justify-center gap-1 border-r bg-muted p-2 text-[10px] font-semibold text-muted-foreground">
             <Clock3 size={12} aria-hidden="true" />
             Hora
@@ -92,7 +96,8 @@ export function CalendarWeekView({
         {timeSlots.map((time) => (
           <div
             key={time}
-            className="grid grid-cols-[68px_repeat(7,minmax(130px,1fr))] border-b last:border-b-0"
+            className="grid border-b last:border-b-0"
+            style={{ gridTemplateColumns: CALENDAR_WEEK_GRID_TEMPLATE_COLUMNS }}
           >
             <div className="sticky left-0 z-10 border-r bg-muted/20 p-2 text-center text-[10px] font-semibold text-muted-foreground">
               {time}

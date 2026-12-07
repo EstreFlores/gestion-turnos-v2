@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { FALLBACK_DURATION_MINUTES } from "@/features/appointments/constants";
 import { PROFESSIONALS } from "@/features/appointments/data/professionals";
 import { appointmentFormSchema } from "@/features/appointments/schemas/appointmentSchema";
 import { findAppointmentOverlap } from "@/features/appointments/utils/appointmentLogic";
@@ -58,7 +59,8 @@ export function AppointmentModal({
       professionalId: PROFESSIONALS[0]?.id ?? "",
       date: "",
       startTime: "",
-      durationMinutes: services[0]?.durationMinutes ?? 45,
+      durationMinutes:
+        services[0]?.durationMinutes ?? FALLBACK_DURATION_MINUTES,
       notes: "",
       status: "pending",
     }),
@@ -313,7 +315,7 @@ export function AppointmentModal({
               <div className={`${fieldClassName} text-muted-foreground`}>
                 {selectedService?.durationMinutes ??
                   Number(durationMinutes) ??
-                  45}{" "}
+                  FALLBACK_DURATION_MINUTES}{" "}
                 min {endTime && `· Fin ${endTime}`}
               </div>
             </div>
